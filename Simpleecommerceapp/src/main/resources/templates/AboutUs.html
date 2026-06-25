@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About Us</title>
+
+  <!-- Bootstrap CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f5f5f5;
+    }
+    .welcome-banner {
+      background-color: #1e1e2f;
+      color: #fdfdfd;
+      padding: 80px 20px;
+      text-align: center;
+    }
+    .welcome-content {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .welcome-banner h1 {
+      font-size: 42px;
+      color: #ff9900;
+      margin-bottom: 20px;
+    }
+    .welcome-banner p {
+      font-size: 18px;
+      color: #dddddd;
+      line-height: 1.6;
+    }
+    .team-member {
+      color: #1e1e2f;
+    }
+  </style>
+</head>
+
+<body>
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg bg-body-tertiary" data-bs-theme="dark">
+  <div class="container-fluid">
+    <a class="navbar-brand me-5" href="#">QuickBazaar</a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item me-5">
+          <a class="nav-link active" aria-current="page" th:href="@{/home}">Home</a>
+        </li>
+        <li class="nav-item me-5">
+          <a class="nav-link" th:href="@{/aboutUs}">About Us</a>
+        </li>
+        <li class="nav-item me-5">
+          <a class="nav-link" th:href="@{/products}">Products</a>
+        </li>
+        <li class="nav-item me-5">
+          <a class="nav-link" th:href="@{/contactUs}">Contact Us</a>
+        </li>
+      </ul>
+      <form class="d-flex" role="search">
+        <a th:href="@{/login}" class="btn btn-success">Login</a>
+      </form>
+    </div>
+  </div>
+</nav>
+
+<!-- Welcome Banner -->
+<div class="welcome-banner">
+  <div class="welcome-content">
+    <h1>Welcome QuickBazaar</h1>
+    <p>
+      Experience smooth and secure shopping with handpicked products, great deals, and fast delivery.
+      We're here to make your journey delightful — every time you shop with us.
+    </p>
+  </div>
+</div>
+
+<!-- About Us Section -->
+<section class="py-5">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-6">
+        <h1>About Us</h1>
+        <p class="lead">
+          We are a passionate team focused on delivering an excellent e-commerce experience.
+          Our platform offers high-quality products at competitive prices.
+          We ensure reliable delivery and smooth service for every customer.
+          Innovation and customer satisfaction are at the heart of what we do.
+          Our goal is to make online shopping simple, secure, and enjoyable.
+          We strive to build trust and long-term relationships with our users.
+        </p>
+      </div>
+      <div class="col-lg-6 text-center">
+        <i class="bi bi-buildings-fill" style="font-size: 150px;"></i>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Team Members Section -->
+<section class="bg-light py-5">
+  <div class="container">
+    <div class="row text-center">
+      <div class="col-md-4">
+        <i class="bi bi-person-fill" style="font-size: 150px;"></i>
+        <h4>Nabaraj Bohora</h4>
+        <p>CEO</p>
+      </div>
+      <div class="col-md-4">
+        <i class="bi bi-person-fill" style="font-size: 150px;"></i>
+        <h4>Jeeban Bohara</h4>
+        <p>HR</p>
+      </div>
+      <div class="col-md-4">
+        <i class="bi bi-person-fill" style="font-size: 150px;"></i>
+        <h4>Rukshal Bohara</h4>
+        <p>COO</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

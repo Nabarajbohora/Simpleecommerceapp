@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css">
+
+    <style>
+        h2 {
+            margin-top: 60px;
+            margin-bottom: 30px;
+        }
+        .section-title {
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        .table thead th {
+            background-color: #f8f9fa;
+        }
+        .action-btns .btn {
+            margin-right: 5px;
+        }
+        .add-btn {
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg bg-dark navbar-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="#">QuickBazaar</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+                aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/aboutUs}">About Us</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/products}">Products</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/contactUs}">Contact Us</a></li>
+            </ul>
+            <a th:href="@{/login}" class="btn btn-success">Login</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-5">
+
+    <!-- Admin Section -->
+    <h2 class="text-center section-title">Admin Section</h2>
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover">
+            <thead>
+            <tr>
+                <th>Admin ID</th>
+                <th>Admin Name</th>
+                <th>Admin Email</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="admin : ${adminList}">
+                <td th:text="${admin.id}"></td>
+                <td th:text="${admin.name}"></td>
+                <td th:text="${admin.email}"></td>
+                <td class="action-btns">
+                    <a class="btn btn-primary btn-sm" th:href="@{'/updateAdmin/'+${admin.adminId}}">
+                        <i class="fa-solid fa-pen"></i> Edit
+                    </a>
+                    <a class="btn btn-danger btn-sm" th:href="@{'/deleteAdmin/'+${admin.adminId}}">
+                        <i class="fa-solid fa-trash"></i> Delete
+                    </a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <a class="btn btn-success add-btn" th:href="@{/addAdmin}">
+            <i class="fa-solid fa-plus"></i> Add Admin
+        </a>
+    </div>
+
+    <!-- User Section -->
+    <h2 class="text-center section-title">User Section</h2>
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover">
+            <thead>
+            <tr>
+                <th>User ID</th>
+                <th>User Name</th>
+                <th>User Email</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="user : ${usersList}">
+                <td th:text="${user.id}"></td>
+                <td th:text="${user.name}"></td>
+                <td th:text="${user.email}"></td>
+                <td class="action-btns">
+                    <a class="btn btn-primary btn-sm" th:href="@{'/updateUser/'+${user.id}}">
+                        <i class="fa-solid fa-pen"></i> Edit
+                    </a>
+                    <a class="btn btn-danger btn-sm" th:href="@{'/deleteUser/'+${user.id}}">
+                        <i class="fa-solid fa-trash"></i> Delete
+                    </a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <a class="btn btn-success add-btn" th:href="@{/addUser}">
+            <i class="fa-solid fa-plus"></i> Add User
+        </a>
+    </div>
+
+    <!-- Product Section -->
+    <h2 class="text-center section-title">Product Section</h2>
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover">
+            <thead>
+            <tr>
+                <th>Product ID</th>
+                <th>Product Name</th>
+                <th>Product Price</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="product : ${productList}">
+                <td th:text="${product.id}"></td>
+                <td th:text="${product.name}"></td>
+                <td th:text="${product.price}"></td>
+                <td class="action-btns">
+                    <a class="btn btn-primary btn-sm" th:href="@{'/updateProduct/'+${product.id}}">
+                        <i class="fa-solid fa-pen"></i> Edit
+                    </a>
+                    <a class="btn btn-danger btn-sm" th:href="@{'/deleteProduct/'+${product.id}}">
+                        <i class="fa-solid fa-trash"></i> Delete
+                    </a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <a class="btn btn-success add-btn" th:href="@{/addProduct}">
+            <i class="fa-solid fa-plus"></i> Add Product
+        </a>
+    </div>
+
+    <!-- Order Section -->
+    <h2 class="text-center section-title">Order Section</h2>
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover">
+            <thead>
+            <tr>
+                <th>User Name</th>
+                <th>User Email</th>
+                <th>Product Name</th>
+                <th>Product Price</th>
+                <th>Quantity</th>
+                <th>Total Amount</th>
+                <th>Date</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="order : ${orderList}">
+                <td th:text="${order.user.name}"></td>
+                <td th:text="${order.user.email}"></td>
+                <td th:text="${order.name}"></td>
+                <td th:text="${order.price}"></td>
+                <td th:text="${order.quantity}"></td>
+                <td th:text="${order.amount}"></td>
+                <td th:text="${order.date}"></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
